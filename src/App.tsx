@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import Entete from "./components/Entete";
 import List from "./components/List";
-import Post from "./components/Post";
 
 const DATA = [
     {
@@ -87,19 +87,27 @@ function App() {
         );
     };
 
+    //Counts the number of likes
     const likedCount = posts.filter((user) => user.isLiked).length;
+
+    const handleDelete = (id: string) => {
+        const copyUsers = posts.filter((user) => user.id != id);
+        setPosts(copyUsers);
+    };
 
     return (
         <div className="flex flex-col items-center justify-center bg-slate-800 text-white">
-            <h1 className="text-2xl my-2">
-                Nombre de personnes likés:{likedCount}
-            </h1>
+            <Entete likeNumber={likedCount} />
             <div className="flex flex-col gap-4">
                 {posts.map((p) => (
-                    <List user={p} key={p.id} onLike={handleLike} />
+                    <List
+                        user={p}
+                        key={p.id}
+                        onLike={handleLike}
+                        onDelete={handleDelete}
+                    />
                 ))}
             </div>
-            <Post />
         </div>
     );
 }

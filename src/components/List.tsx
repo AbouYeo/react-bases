@@ -6,8 +6,9 @@ type UserProp = {
         isLiked: boolean;
     };
     onLike: (id: string) => void;
+    onDelete: (id: string) => void;
 };
-export default function List({ user, onLike }: UserProp) {
+export default function List({ user, onLike, onDelete }: UserProp) {
     return (
         <div
             className={`card md:w-150 flex flex-row py-4 px-6 m-3 gap-2 justify-between ${
@@ -15,7 +16,7 @@ export default function List({ user, onLike }: UserProp) {
             }`}
         >
             <div>
-                <p>{user.name}</p>
+                <p className="font-bold text-amber-300">{user.name}</p>
                 <p>{user.description}</p>
             </div>
             <div className="flex flex-col gap-3">
@@ -25,7 +26,12 @@ export default function List({ user, onLike }: UserProp) {
                 >
                     {user.isLiked ? "Déja liké" : "Liker"}
                 </button>
-                <button className="btn btn-warning">Effacer</button>
+                <button
+                    className="btn btn-warning"
+                    onClick={() => onDelete(user.id)}
+                >
+                    Effacer
+                </button>
             </div>
         </div>
     );
