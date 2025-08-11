@@ -11,12 +11,18 @@ export default function Counter() {
     };
 
     return (
-        <div className="container flex bg-blue-200 w-sm h-100 items-center justify-center">
-            <p className="px-5 py-3 flex gap-2 items-center justify-center ">
+        <div className="container h-100 my-auto mx-auto flex bg-blue-200 w-sm items-center justify-center">
+            <p className="px-5 py-3 flex gap-2 items-center ">
                 <button onClick={increaseNumber} className="btn btn-success">
                     +
                 </button>
-                <span>{number}</span>
+                <span
+                    className={`font-bold font text-xl ${
+                        number > 0 ? "text-green-600" : "text-red-600"
+                    }`}
+                >
+                    {number}
+                </span>
                 <button onClick={decreaseNumber} className="btn btn-warning">
                     -
                 </button>
