@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import "./App.css";
 import Entete from "./components/Entete";
 import List from "./components/List";
@@ -88,7 +88,11 @@ function App() {
     };
 
     //Counts the number of likes
-    const likedCount = posts.filter((user) => user.isLiked).length;
+    const likedCount = useMemo(
+        () => posts.filter((user) => user.isLiked).length,
+        [posts]
+    );
+    console.log("CAlcul du compteur");
 
     const handleDelete = (id: string) => {
         const copyUsers = posts.filter((user) => user.id != id);
